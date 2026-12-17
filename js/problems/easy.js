@@ -15,10 +15,10 @@ window.PROBLEMS = window.PROBLEMS || [];
     constraints: ["2 ≤ len(nums) ≤ 10^4", "-10^9 ≤ nums[i], target ≤ 10^9"],
     hints: ["Cách brute-force O(n²): thử mọi cặp. Làm sao tốt hơn?", "Với mỗi x, bạn cần tìm nhanh xem target - x đã xuất hiện chưa.", "Dùng hash map lưu giá trị → chỉ số khi duyệt."],
     starter: String.raw`def twoSum(nums, target):
-    # Viết code của bạn ở đây
+    # Write your code here
     pass`,
     solution: String.raw`def twoSum(nums, target):
-    seen = {}  # giá trị -> chỉ số
+    seen = {}  # value -> index
     for i, x in enumerate(nums):
         if target - x in seen:
             return [seen[target - x], i]
@@ -398,7 +398,7 @@ def isAnagram(s, t):
     constraints: ["1 ≤ len(nums) ≤ 10^4"],
     hints: ["Con trỏ ghi <code>w</code>: mỗi khi gặp số khác 0 thì đặt vào vị trí w."],
     starter: String.raw`def moveZeroes(nums):
-    # sửa nums tại chỗ
+    # modify nums in place
     pass`,
     solution: String.raw`def moveZeroes(nums):
     w = 0

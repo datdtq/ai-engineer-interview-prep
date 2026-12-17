@@ -17,7 +17,7 @@ self.onmessage = async (e) => {
     const py = await pyodideReady;
     for (const p of packages || []) {
       if (!loadedPkgs.has(p)) {
-        self.postMessage({ id, status: "loading", msg: `Đang tải thư viện ${p}...` });
+        self.postMessage({ id, status: "loading", pkg: p });
         await py.loadPackage(p);
         loadedPkgs.add(p);
       }

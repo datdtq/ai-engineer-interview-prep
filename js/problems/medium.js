@@ -211,12 +211,12 @@ def topKFrequent(nums, k):
         mid = (lo + hi) // 2
         if nums[mid] == target:
             return mid
-        if nums[lo] <= nums[mid]:  # nửa trái đã sắp xếp
+        if nums[lo] <= nums[mid]:  # left half is sorted
             if nums[lo] <= target < nums[mid]:
                 hi = mid - 1
             else:
                 lo = mid + 1
-        else:  # nửa phải đã sắp xếp
+        else:  # right half is sorted
             if nums[mid] < target <= nums[hi]:
                 lo = mid + 1
             else:
@@ -1012,7 +1012,7 @@ def networkDelayTime(times, n, k):
     parent = list(range(n))
     def find(x):
         while parent[x] != x:
-            parent[x] = parent[parent[x]]  # nén đường đi
+            parent[x] = parent[parent[x]]  # path compression
             x = parent[x]
         return x
     groups = n

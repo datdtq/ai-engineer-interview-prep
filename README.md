@@ -1,38 +1,40 @@
-# AI Engineer Interview Prep: ôn DSA & ML coding
+# AI Engineer Interview Prep: DSA & ML coding practice
 
-Trang web tĩnh để ôn phỏng vấn **AI Engineer / Software Engineer**. Bạn viết và chạy code Python ngay trên trình duyệt, không cần cài đặt hay đăng nhập.
+**Live site:** https://ai-engineer-interview-prep-sigma.vercel.app
 
-## Tính năng
+A static website for practicing **AI Engineer / Software Engineer** interviews. You write and run Python right in the browser, with no install and no login. The site is bilingual: **English** (default) and **Tiếng Việt**. Switch with the EN / VI button in the header.
 
-- **80 bài tập** chia theo mức **Dễ (24) / Trung bình (42) / Khó (14)**, theo kiểu LeetCode/HackerRank:
-  - 68 bài **DSA** kinh điển: hash map, two pointers, sliding window, binary search, stack, linked list, cây, đồ thị, heap, backtracking, DP, trie, union-find…
-  - 12 bài **AI/ML coding**: softmax, cross-entropy, attention (causal mask), k-means, cosine top-k, NMS, BPE tokenizer, beam search, linear regression GD, chunking cho RAG, recall@k/MRR, rate limiter token bucket.
-- **Chạy test ngay trên trình duyệt** bằng [Pyodide](https://pyodide.org) (Python 3 + NumPy) trong Web Worker. Code bị lặp vô hạn sẽ tự dừng sau 10 giây.
-- Mỗi bài có đề bài tiếng Việt, ví dụ, ràng buộc, **gợi ý mở dần**, **lời giải + giải thích + độ phức tạp**, và ô ghi chú cá nhân.
-- **Đồng hồ** theo mục tiêu thời gian phỏng vấn (15/30/45 phút), lọc theo độ khó/chủ đề/trạng thái, nút chọn bài ngẫu nhiên.
-- **Mẫu thuật toán (patterns):** dấu hiệu nhận biết, code khung, bài luyện tập liên quan.
-- **Lý thuyết AI:** 22 câu hỏi về LLM, RAG, evals, agents, production, ML nền tảng.
-- **Xu hướng phỏng vấn 2026:** các vòng phỏng vấn, lộ trình 4 tuần, nguồn tham khảo.
-- Tiến độ lưu trong `localStorage` của trình duyệt. Có giao diện sáng và tối.
+## Features
 
-## Chạy trên máy
+- **80 problems** at **Easy (24) / Medium (42) / Hard (14)** levels, LeetCode/HackerRank style:
+  - 68 classic **DSA** problems: hash map, two pointers, sliding window, binary search, stack, linked list, trees, graphs, heap, backtracking, DP, trie, union-find…
+  - 12 **AI/ML coding** problems: softmax, cross-entropy, attention (causal mask), k-means, cosine top-k, NMS, BPE tokenizer, beam search, linear regression with gradient descent, RAG chunking, recall@k/MRR, token bucket rate limiter.
+- **Tests run in the browser** with [Pyodide](https://pyodide.org) (Python 3 + NumPy) inside a Web Worker. Infinite loops are stopped after 10 seconds.
+- Every problem has a description, examples, constraints, **hints revealed one at a time**, a **solution with explanation and complexity**, and a personal notes box.
+- An **interview timer** with a target per difficulty (15/30/45 min), filters by difficulty/topic/status, and a random problem button.
+- **Algorithm patterns:** signals, Python templates, related practice problems.
+- **AI theory:** 22 questions on LLMs, RAG, evals, agents, production, ML fundamentals.
+- **2026 interview trends:** typical rounds, a 4-week plan, sources.
+- Progress and language choice are saved in the browser's `localStorage`. Light and dark themes are available.
 
-Không cần build. Trang phải được phục vụ qua HTTP vì Web Worker không chạy với `file://`:
+## Run locally
+
+No build step is needed. Serve the folder over HTTP, because Web Workers do not run from `file://`:
 
 ```bash
 python -m http.server 5173
-# mở http://localhost:5173
+# open http://localhost:5173
 ```
 
-## Thêm bài mới
+## Adding a problem
 
-Thêm một object vào `js/problems/{easy,medium,hard,ml}.js`:
+Add an object to `js/problems/{easy,medium,hard,ml}.js` (Vietnamese text), and its English text to `js/problems/en.js`:
 
 ```js
 P({
-  id: "slug", title: "English title", vi: "Tên tiếng Việt",
+  id: "slug", title: "English title", vi: "Vietnamese title",
   tags: ["array", "hash"],
-  desc: `<p>HTML mô tả</p>`,
+  desc: `<p>HTML description</p>`,
   examples: [{ input: "...", output: "...", explain: "..." }],
   constraints: ["..."],
   hints: ["..."],
@@ -41,30 +43,34 @@ P({
   explanation: `<p>...</p>`,
   complexity: { time: "O(n)", space: "O(1)" },
   mode: "exact",            // exact | unordered | deep_unordered | approx
-  packages: ["numpy"],      // tuỳ chọn
+  packages: ["numpy"],      // optional
   tests: [{ call: "f([1,2])", expected: "3" }],
 });
+
+// js/problems/en.js
+"slug": { desc: `<p>...</p>`, hints: ["..."], explanation: `<p>...</p>`,
+          examples: [{ explain: "..." }], constraints: ["..."], complexity: {...} },  // last three optional
 ```
 
-Trong biểu thức test có sẵn các helper `build_list`, `list_to_arr`, `build_tree`, `tree_to_list`, `build_cycle`, `find_node` và `run_ops` (dùng cho bài thiết kế lớp).
+Test expressions can use the helpers `build_list`, `list_to_arr`, `build_tree`, `tree_to_list`, `build_cycle`, `find_node` and `run_ops` (for class-design problems).
 
-Kiểm tra mọi lời giải mẫu đều vượt qua test của chính nó:
+Check that every reference solution passes its own tests and that English mode contains no untranslated text:
 
 ```bash
 node tools/dump.js > problems.json && python tools/verify.py problems.json
 ```
 
-GitHub Actions chạy bước kiểm tra này ở mỗi lần push.
+GitHub Actions runs this check on every push. Vercel redeploys automatically on every push to `main`.
 
-## Cấu trúc
+## Project layout
 
 ```
 index.html
 css/style.css
-js/app.js          # giao diện, router, editor, lưu tiến độ
-js/worker.js       # Web Worker chạy Pyodide
-js/harness.py      # bộ chạy test Python (dùng chung cho trình duyệt và CI)
-js/content.js      # patterns, câu hỏi AI, xu hướng
-js/problems/*.js   # ngân hàng bài tập
-tools/             # script kiểm tra lời giải
+js/app.js          # UI, router, editor, i18n (EN/VI), progress storage
+js/worker.js       # Web Worker running Pyodide
+js/harness.py      # Python test runner (shared by the browser and CI)
+js/content.js      # patterns, AI questions, trends (bilingual)
+js/problems/*.js   # problem bank (+ en.js with English text)
+tools/             # solution and translation checks
 ```

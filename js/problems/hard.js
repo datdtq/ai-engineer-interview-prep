@@ -188,7 +188,7 @@ def minWindow(s, t):
     starter: String.raw`def largestRectangleArea(heights):
     pass`,
     solution: String.raw`def largestRectangleArea(heights):
-    stack = []  # chỉ số, chiều cao tăng dần
+    stack = []  # indices, heights increasing
     best = 0
     for i, h in enumerate(heights + [0]):
         while stack and heights[stack[-1]] >= h:
@@ -374,7 +374,7 @@ def ladderLength(beginWord, endWord, wordList):
 
 class MedianFinder:
     def __init__(self):
-        self.lo = []  # max-heap (lưu số âm)
+        self.lo = []  # max-heap (stores negatives)
         self.hi = []  # min-heap
 
     def addNum(self, num):

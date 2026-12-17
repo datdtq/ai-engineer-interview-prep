@@ -1,4 +1,4 @@
-# Test harness dùng chung: chạy trong Pyodide (Web Worker) và trong script kiểm tra local.
+# Shared test harness: runs in Pyodide (Web Worker) and in the local verify script.
 import math, json, traceback, time
 
 
@@ -60,7 +60,7 @@ def build_tree(arr):
 
 
 def build_cycle(arr, pos):
-    """Tạo linked list, nút cuối trỏ về nút thứ pos (pos = -1: không có chu trình)."""
+    """Build a linked list whose tail points to node #pos (pos = -1: no cycle)."""
     head = build_list(arr)
     if pos < 0 or head is None:
         return head
@@ -99,7 +99,7 @@ def find_node(root, val):
 
 
 def run_ops(cls, ops, args):
-    """Chạy chuỗi thao tác kiểu LeetCode: ["LRUCache","put","get"], [[2],[1,1],[1]]"""
+    """Run a LeetCode-style op sequence: ["LRUCache","put","get"], [[2],[1,1],[1]]"""
     obj = None
     out = []
     for op, a in zip(ops, args):
@@ -157,7 +157,7 @@ def _short(x, n=300):
 
 
 def run_tests(user_code, tests, mode="exact"):
-    """tests: list of {call, expected?, check?}. Trả về JSON string."""
+    """tests: list of {call, expected?, check?}. Returns a JSON string."""
     results = []
     ns = {
         "ListNode": ListNode, "TreeNode": TreeNode, "build_list": build_list,

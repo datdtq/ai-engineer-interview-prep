@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Engineer Interview Prep — Ôn DSA & ML coding</title>
-  <meta name="description" content="Ôn tập thuật toán (DSA) và ML coding cho phỏng vấn AI Engineer: 80 bài Dễ/Trung bình/Khó, chạy Python ngay trên trình duyệt, mẫu thuật toán và câu hỏi lý thuyết AI." />
+  <title>AI Engineer Interview Prep — DSA & ML coding practice</title>
+  <meta name="description" content="Practice DSA and ML coding for AI Engineer interviews: 80 Easy/Medium/Hard problems, run Python in the browser, algorithm patterns and AI theory questions. English / Tiếng Việt." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f7cff'/><text x='16' y='22' font-size='15' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>{}</text></svg>" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
   <link rel="stylesheet" href="css/style.css" />
@@ -16,18 +16,22 @@
       <span class="brand-text">Interview Prep <small>AI Engineer · DSA</small></span>
     </a>
     <nav class="nav" id="nav">
-      <a href="#/" data-route="problems">Bài tập</a>
-      <a href="#/patterns" data-route="patterns">Mẫu thuật toán</a>
-      <a href="#/ai" data-route="ai">Lý thuyết AI</a>
-      <a href="#/trends" data-route="trends">Xu hướng 2026</a>
+      <a href="#/" data-route="problems">Problems</a>
+      <a href="#/patterns" data-route="patterns">Patterns</a>
+      <a href="#/ai" data-route="ai">AI Theory</a>
+      <a href="#/trends" data-route="trends">2026 Trends</a>
     </nav>
-    <button class="icon-btn" id="themeBtn" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">◐</button>
+    <div class="seg lang-switch" id="langSwitch" role="group" aria-label="Language / Ngôn ngữ">
+      <button data-lang="en" title="English">EN</button>
+      <button data-lang="vi" title="Tiếng Việt">VI</button>
+    </div>
+    <button class="icon-btn" id="themeBtn" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">◐</button>
   </header>
 
   <main id="app" class="app"></main>
 
   <footer class="footer">
-    Mã nguồn mở · Code chạy bằng <a href="https://pyodide.org" target="_blank" rel="noopener">Pyodide</a> ngay trong trình duyệt, tiến độ lưu trên máy bạn (localStorage).
+    Open source · Code runs in your browser with <a href="https://pyodide.org" target="_blank" rel="noopener">Pyodide</a>, progress is saved on your device (localStorage).
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
@@ -39,6 +43,7 @@
   <script src="js/problems/medium.js"></script>
   <script src="js/problems/hard.js"></script>
   <script src="js/problems/ml.js"></script>
+  <script src="js/problems/en.js"></script>
   <script src="js/content.js"></script>
   <script src="js/app.js"></script>
 </body>

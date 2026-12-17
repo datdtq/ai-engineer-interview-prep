@@ -1,12 +1,15 @@
-// Nạp các file bài tập và in ra JSON (dùng cho tools/verify.py)
+// Load the problem/content files and print them as JSON (used by tools/verify.py)
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const ctx = { window: {} };
 vm.createContext(ctx);
-const dir = path.join(__dirname, "..", "js", "problems");
-for (const f of ["easy.js", "medium.js", "hard.js", "ml.js"]) {
-  const p = path.join(dir, f);
-  if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, "utf8"), ctx, { filename: f });
+const js = path.join(__dirname, "..", "js");
+for (const f of ["problems/easy.js", "problems/medium.js", "problems/hard.js", "problems/ml.js", "problems/en.js", "content.js"]) {
+  vm.runInContext(fs.readFileSync(path.join(js, f), "utf8"), ctx, { filename: f });
 }
-process.stdout.write(JSON.stringify(ctx.window.PROBLEMS));
+const w = ctx.window;
+process.stdout.write(JSON.stringify({
+  problems: w.PROBLEMS, en: w.PROBLEMS_EN,
+  patterns: w.PATTERNS, qa: w.AI_QA, trends: w.TRENDS,
+}));
