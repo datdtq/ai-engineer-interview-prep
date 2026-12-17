@@ -1,0 +1,5 @@
+problems.json
+__pycache__/
+.vercel
+.claude/
+node_modules/
